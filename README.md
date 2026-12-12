@@ -2,26 +2,7 @@
 
 PyTorch implementation of the spatial and channel interaction-and-aggregation
 blocks from **Interaction-and-Aggregation Network for Person Re-Identification**
-(CVPR 2019), integrated into [Simple-ReID](https://github.com/guxinqian/Simple-ReID).
-IANet inserts SIA followed by CIA after ResNet-50 stages 2 and 3. The final
-stage uses stride 1.
-
-## Results
-
-Single-GPU test results at epoch 60, reported in percent. Each dataset uses
-the same Simple-ReID training and evaluation recipe for both models.
-
-| Dataset | Model | Rank-1 | Rank-5 | Rank-10 | mAP |
-|---|---|---:|---:|---:|---:|
-| Market-1501 | ResNet-50 baseline | 94.5 | 98.1 | 99.0 | 86.0 |
-| Market-1501 | IANet | **95.0** | **98.3** | 99.0 | **87.5** |
-| MSMT17 | ResNet-50 baseline | 78.7 | 89.0 | 91.5 | 56.6 |
-| MSMT17 | IANet | **81.2** | **90.4** | **93.1** | **59.8** |
-
-These runs use the Simple-ReID recipe, which includes CE plus cosine
-batch-hard triplet loss and test-time horizontal-flip feature fusion.
-The CVPR paper reports 94.4 Rank-1 / 83.1 mAP on Market-1501 and
-75.5 Rank-1 / 46.8 mAP on MSMT17 under its own training recipe.
+(CVPR 2019).
 
 ## Setup
 
@@ -61,8 +42,7 @@ to `runs/<dataset>/<tag>/`. Pass `--output` to use a different root directory.
 
 ## Download pretrained checkpoints
 
-These single-GPU IANet checkpoints are from epoch 60 and correspond to the
-IANet rows in the results table.
+These single-GPU IANet checkpoints are from epoch 60.
 
 | Dataset | Download |
 |---|---|
@@ -81,16 +61,17 @@ python main.py --cfg configs/ianet_msmt17.yaml --root datasets/MSMT17 --gpu 0 \
   --eval --resume runs/msmt17/ianet-ce-triplet-single/checkpoint_ep60.pth.tar
 ```
 
-Use `checkpoint_ep60.pth.tar` for the final-epoch results above. The trainer
+Use `checkpoint_ep60.pth.tar` to evaluate the final epoch. The trainer
 also records the checkpoint with the highest evaluated Rank-1 as
 `best_model.pth.tar`.
 
-## Citation and license
+## Citation
 
-Ruibing Hou, Bingpeng Ma, Hong Chang, Xinqian Gu, Shiguang Shan, and Xilin Chen.
-*Interaction-and-Aggregation Network for Person Re-Identification*. CVPR 2019.
-[Paper](https://openaccess.thecvf.com/content_CVPR_2019/html/Hou_Interaction-And-Aggregation_Network_for_Person_Re-Identification_CVPR_2019_paper.html)
-
-Based on [Simple-ReID at commit 14a48b4](https://github.com/guxinqian/Simple-ReID/tree/14a48b450558a89bb6164af51db8da29fc43bd3b).
-The upstream README is included as `UPSTREAM.md`. See `LICENSE` for the
-Apache License 2.0.
+```makefile
+@InProceedings{CVPR2019IANet
+author = {Hou, Ruibing and Ma, Bingpeng and Chang, Hong and Gu, Xinqian and Shan, Shiguang and Chen, Xilin},
+title = {Interaction-And-Aggregation Network for Person Re-Identification},
+booktitle = {CVPR},
+year = {2019}
+}
+```
