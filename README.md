@@ -59,9 +59,22 @@ Adam at 0.00035 with weight decay 0.0005, and a tenfold LR drop after epochs
 20 and 40. Evaluation runs every five epochs. Logs and checkpoints are written
 to `runs/<dataset>/<tag>/`. Pass `--output` to use a different root directory.
 
+## Download pretrained checkpoints
+
+These single-GPU IANet checkpoints are from epoch 60 and correspond to the
+IANet rows in the results table.
+
+| Dataset | Download |
+|---|---|
+| Market-1501 | [IANet epoch-60 checkpoint](https://github.com/SimleHeart/IANet/releases/download/v1.0.0/ianet-market1501-epoch60.pth.tar) |
+| MSMT17 | [IANet epoch-60 checkpoint](https://github.com/SimleHeart/IANet/releases/download/v1.0.0/ianet-msmt17-epoch60.pth.tar) |
+
+[SHA-256 checksums](https://github.com/SimleHeart/IANet/releases/download/v1.0.0/SHA256SUMS)
+
 ## Evaluate a checkpoint
 
-Use the same config and dataset root used for training.
+Use the same config and dataset root used for training. If you downloaded a
+released checkpoint, pass the downloaded file path to `--resume`.
 
 ```bash
 python main.py --cfg configs/ianet_msmt17.yaml --root datasets/MSMT17 --gpu 0 \
